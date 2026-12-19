@@ -69,13 +69,13 @@ docs/build-twrp.yml   workflow de GitHub Actions (cópialo a .github/workflows/ 
      dd if=/external_sd/twrp_lanix_ILIUM_PADE7V11_v4.img of=/dev/block/rknand_recovery
      ```
 
-4. **Entrar al recovery:** apaga la tablet y enciéndela manteniendo presionados **Encendido + Subir volumen** (o usa `adb reboot recovery` desde Android si ADB funciona ahí). Dentro de TWRP también puedes usar *Reboot → Recovery*.
+4. **Entrar al recovery:** usa la combinación de teclas de recovery de la tablet (o `adb reboot recovery` desde Android si ADB funciona ahí), o desde Debian `lanix-shell` → `Power` → `Recovery (TWRP)`. Dentro de TWRP también puedes usar *Reboot → Recovery*.
 
 5. **Volver al recovery original:** flashea tu respaldo `recovery_original.img` en la partición `recovery` de la misma forma.
 
 ## Compilar
 
-Con **GitHub Actions**: copia `docs/build-twrp.yml` a `.github/workflows/build-twrp.yml` (el workflow está en `docs/` porque el token usado para publicar no tiene permiso para subir archivos de workflow), sube este árbol (con los `prebuilt/` de tu recovery de fábrica), entra a **Actions → Build TWRP for Lanix ILIUM_PADE7V11 → Run workflow** y descarga el artefacto `twrp-ILIUM_PADE7V11-recovery`.
+Con **GitHub Actions**: copia `docs/build-twrp.yml` a `.github/workflows/build-twrp.yml`, sube este árbol (con los `prebuilt/` de tu recovery de fábrica), entra a **Actions → Build TWRP for Lanix ILIUM_PADE7V11 → Run workflow** y descarga el artefacto `twrp-ILIUM_PADE7V11-recovery`.
 
 En local (unos 40 GB libres):
 
