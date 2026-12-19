@@ -1,0 +1,27 @@
+# TWRP recovery.fstab for Lanix Ilium Pad E7 (ILIUM_PADE7V11)
+# NAND partitions from mtdparts=rk29xxnand in the stock kernel command line.
+# Block devices are named rknand_<partition> by the built-in rknand driver
+# (seen in last_kmsg: "EXT4-fs (rknand_cache)", "androidboot.veritymode=/dev/block/rknand_metadata").
+#
+# mount point        fs type   device                              flags
+/parameter           emmc      /dev/block/rknand_parameter          flags=backup=1;display="Parameter"
+/uboot               emmc      /dev/block/rknand_uboot              flags=backup=1;display="U-Boot"
+/trust               emmc      /dev/block/rknand_trust              flags=backup=1;display="Trust"
+/misc                emmc      /dev/block/rknand_misc
+/resource            emmc      /dev/block/rknand_resource           flags=backup=1;display="Resource"
+/kernel              emmc      /dev/block/rknand_kernel             flags=backup=1;display="Kernel"
+/boot                emmc      /dev/block/rknand_boot               flags=backup=1;display="Boot"
+/recovery            emmc      /dev/block/rknand_recovery           flags=backup=1;display="Recovery"
+/backup              emmc      /dev/block/rknand_backup             flags=backup=1;display="Backup"
+/security            emmc      /dev/block/rknand_security           flags=backup=1;display="Security"
+/cache               ext4      /dev/block/rknand_cache
+/system              ext4      /dev/block/rknand_system
+/metadata            ext4      /dev/block/rknand_metadata           flags=backup=1;display="Metadata"
+/vendor              ext4      /dev/block/rknand_vendor             flags=backup=1;display="Vendor"
+/oem                 ext4      /dev/block/rknand_oem                flags=backup=1;display="Oem"
+/frp                 emmc      /dev/block/rknand_frp                flags=backup=1;display="FRP"
+/data                f2fs      /dev/block/rknand_userdata           
+
+# Removable storage
+/external_sd         vfat      /dev/block/mmcblk0p1                 /dev/block/mmcblk0   flags=display="MicroSD";storage;wipeingui;removable
+/usb_otg             vfat      /dev/block/sda1                      /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable

@@ -1,0 +1,12 @@
+# Volcados de fábrica y binarios precompilados (no se publican)
+prebuilt/
+*.img
+*.bin
+*.rar
+*.zip
+recovery.img
+boot.img
+
+# Salidas de compilación
+out/
+twrp/

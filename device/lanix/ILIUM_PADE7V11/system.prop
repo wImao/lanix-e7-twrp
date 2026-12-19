@@ -1,0 +1,16 @@
+# Recovery properties for Lanix Ilium Pad E7 (ILIUM_PADE7V11)
+ro.board.platform=rk3126c
+ro.product.board=rk30sdk
+ro.build.product=ILIUM_PADE7V11
+ro.sf.lcd_density=160
+
+# USB (configfs, same controller as the stock recovery)
+sys.usb.controller=10180000.usb
+sys.usb.configfs=1
+
+# MTP
+ro.sys.usb.mtp.whql.enable=0
+
+# ADB without key authorization in recovery
+ro.adb.secure=0
+persist.sys.usb.config=adb
