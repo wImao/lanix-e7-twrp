@@ -1,5 +1,10 @@
 # TWRP 8.1 para Lanix Ilium Pad E7 (ILIUM_PADE7V11)
 
+> ⚠️ **Requisito previo y descargo de responsabilidad**
+>
+> - **Bootloader desbloqueado:** para flashear imágenes de arranque (`boot`) o recuperación (`recovery`) necesitas tener el **bootloader desbloqueado** (o acceso de flasheo en modo Loader/Maskrom) y un respaldo previo de tus particiones originales.
+> - **Descargo de responsabilidad:** este proyecto se entrega tal cual, con fines experimentales y educativos. **No nos hacemos responsables** de *hardbricks*, tarjetas microSD muertas, corrupción de archivos, particiones perdidas, pérdida de datos, dispositivos explosivos, guerras termonucleares ni de que te quedes sin alarma para ir al trabajo. Si decides usarlo, lo haces **bajo tu propio riesgo**.
+
 Port de **TWRP** (manifest mínimo `twrp-8.1`, base Omni 8.1) para la **Lanix Ilium Pad E7** (`ILIUM_PADE7V11`, Rockchip **RK3126C**, ARM 32 bits Cortex-A7, Android 8.1.0 Go, almacenamiento NAND). La versión **v4** fue **verificada en hardware** en la tablet.
 
 - **Licencia:** MIT (`LICENSE`)
