@@ -2,7 +2,8 @@
 # Loaded by TWRP init through: import /init.recovery.${ro.hardware}.rc
 # (U-Boot passes androidboot.hardware=rk30board)
 #
-# USB: the stock recovery uses USB configfs on controller "10180000.usb".
+# USB: the stock Android/recovery uses USB configfs on controller "10180000.usb"
+# with kernel CONFIG_USB_CONFIGFS_F_MTP=y (mtp.gs0 -> /dev/mtp_usb) and ffs.adb.
 # functionfs for adb must be mounted AFTER /config/usb_gadget/g1/functions/ffs.adb
 # is created, otherwise mount returns ENODEV and adbd falls back to /dev/android_adb.
 
@@ -15,14 +16,15 @@ on early-init
 
 on fs
     setprop ro.serialno rockchipplatform
+    mkdir /config 0500 root root
     mount configfs none /config
     mkdir /config/usb_gadget/g1 0770 shell shell
     write /config/usb_gadget/g1/idVendor 0x2207
-    write /config/usb_gadget/g1/idProduct 0x0006
+    write /config/usb_gadget/g1/idProduct 0x0011
     write /config/usb_gadget/g1/bcdDevice 0x0310
     write /config/usb_gadget/g1/bcdUSB 0x0200
     mkdir /config/usb_gadget/g1/strings/0x409 0770
-    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+    write /config/usb_gadget/g1/strings/0x409/serialnumber 5a32962a470e6e6b
     write /config/usb_gadget/g1/strings/0x409/manufacturer ${ro.product.manufacturer}
     write /config/usb_gadget/g1/strings/0x409/product ${ro.product.model}
     mkdir /config/usb_gadget/g1/functions/accessory.gs2
@@ -45,6 +47,8 @@ on fs
     mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
     setprop sys.usb.configfs 1
     setprop sys.usb.controller "10180000.usb"
+    # Stop any early adbd instance started before functionfs was mounted
+    stop adbd
 
 on early-boot
     # gslX680-d708 gsl_ts_probe() calls disable_irq() and waits for
@@ -56,14 +60,25 @@ on early-boot
 on boot
     setprop sys.usb.configfs 1
     setprop sys.usb.controller "10180000.usb"
+    # Start in adb-only mode so TWRP's Enable_MTP() triggers a clean none -> mtp,adb
+    # USB re-enumeration once twrpMtp is ready to serve /dev/mtp_usb.
     setprop sys.usb.config adb
-    restart adbd
+    start powersave
+
+service powersave /sbin/powersave.sh
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
 
 # Mass storage (TWRP "Mount" menu)
 on property:sys.usb.config=mass_storage,adb && property:sys.usb.configfs=1
     start adbd
 
 on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mass_storage,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mass_storage_adb"
     symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
@@ -71,6 +86,10 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mass_storage,adb && p
     setprop sys.usb.state ${sys.usb.config}
 
 on property:sys.usb.config=mass_storage && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mass_storage"
     symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}

@@ -83,8 +83,9 @@ TW_THEME := landscape_mdpi
 TARGET_SCREEN_WIDTH := 1024
 TARGET_SCREEN_HEIGHT := 600
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/backlight/brightness"
-TW_MAX_BRIGHTNESS := 255
-TW_DEFAULT_BRIGHTNESS := 128
+TW_MAX_BRIGHTNESS := 128
+TW_DEFAULT_BRIGHTNESS := 48
+TW_NO_SCREEN_BLANK := true
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 RECOVERY_GRAPHICS_FORCE_USE_LINELENGTH := true
 
@@ -95,8 +96,7 @@ TW_INPUT_BLACKLIST := "sc7a20\x0agsensor"
 # recovery/root/init.recovery.rk30board.rc, so drop TWRP's android_usb init.
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file
-# Default to ADB-only USB so configfs binds without depending on ffs.mtp
-TW_EXCLUDE_MTP := true
+# MTP enabled via libtwrpmtp-legacy (/dev/mtp_usb through configfs mtp.gs0)
 
 # Features
 TW_EXCLUDE_TWRPAPP := true

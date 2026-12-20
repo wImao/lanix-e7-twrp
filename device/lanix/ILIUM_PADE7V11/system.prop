@@ -7,10 +7,13 @@ ro.sf.lcd_density=160
 # USB (configfs, same controller as the stock recovery)
 sys.usb.controller=10180000.usb
 sys.usb.configfs=1
+usb.vendor=2207
+usb.product.mtpadb=0011
+usb.product.adb=0006
 
 # MTP
 ro.sys.usb.mtp.whql.enable=0
 
-# ADB without key authorization in recovery
+# ADB without key authorization in recovery + MTP enabled by default
 ro.adb.secure=0
-persist.sys.usb.config=adb
+persist.sys.usb.config=mtp,adb
